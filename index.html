@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrast Measure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Contrast Measure</h1>
+            <p>Upload an image and select two points to check contrast ratio.</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <label for="image-upload" class="custom-file-upload">
+                    <span>Choose Image</span>
+                    <input type="file" id="image-upload" accept="image/*">
+                </label>
+            </div>
+
+            <div class="workspace">
+                <div class="canvas-container">
+                    <canvas id="image-canvas"></canvas>
+                    <div id="magnifier" class="magnifier hidden"></div>
+                    <div id="overlay-layer"></div>
+                </div>
+
+                <div class="results-panel">
+                    <div class="color-card" id="color-1-card">
+                        <div class="color-preview" id="color-1-preview"></div>
+                        <div class="color-info">
+                            <h3>Color 1</h3>
+                            <span class="color-value" id="color-1-hex">Select point</span>
+                        </div>
+                    </div>
+
+                    <div class="contrast-result">
+                        <div class="ratio-display">
+                            <span id="contrast-ratio">-- : 1</span>
+                            <span class="label">Contrast Ratio</span>
+                        </div>
+                        <div class="rating" id="wcag-rating">
+                            <!-- Ratings will appear here -->
+                        </div>
+                    </div>
+
+                    <div class="color-card" id="color-2-card">
+                        <div class="color-preview" id="color-2-preview"></div>
+                        <div class="color-info">
+                            <h3>Color 2</h3>
+                            <span class="color-value" id="color-2-hex">Select point</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
