@@ -21,6 +21,10 @@
 body {
     font-family: var(--font-family);
     background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(248, 250, 252, 0.04), transparent 55%);
     color: var(--text-primary);
     min-height: 100vh;
     display: flex;
@@ -35,6 +39,14 @@ body {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+}
+
+.app-footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    padding-bottom: 0.5rem;
 }
 
 header {
@@ -103,6 +115,38 @@ input[type="file"] {
     position: relative;
     overflow: hidden;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+#overlay-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px dashed rgba(56, 189, 248, 0.6);
+    border-radius: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    text-transform: uppercase;
+}
+
+.canvas-container.empty #overlay-layer,
+.canvas-container.drag-over #overlay-layer {
+    opacity: 1;
+}
+
+.canvas-container.empty canvas {
+    opacity: 0.2;
+}
+
+.canvas-container.drag-over canvas {
+    opacity: 0.35;
 }
 
 .magnifier {

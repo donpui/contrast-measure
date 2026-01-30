@@ -80,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!currentImage) return;
 
         const rect = canvas.getBoundingClientRect();
+        const containerRect = canvas.parentElement.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
@@ -98,8 +99,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const magWidth = magnifier.offsetWidth;
         const magHeight = magnifier.offsetHeight;
 
-        magnifier.style.left = `${x - magWidth / 2}px`;
-        magnifier.style.top = `${y - magHeight / 2}px`;
+        const offsetX = rect.left - containerRect.left;
+        const offsetY = rect.top - containerRect.top;
+        magnifier.style.left = `${offsetX + x - magWidth / 2}px`;
+        magnifier.style.top = `${offsetY + y - magHeight / 2}px`;
 
         // Calculate background size (zoomed)
         const bgWidth = canvas.width * ZOOM_LEVEL;

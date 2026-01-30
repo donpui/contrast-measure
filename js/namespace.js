@@ -1,0 +1,1 @@
+window.ContrastMeasure = window.ContrastMeasure || {};
